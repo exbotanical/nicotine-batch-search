@@ -1,0 +1,128 @@
+[project]
+name = "nicotine-batch-search"
+version = "0.1.0"
+description = "A Nicotine+ plugin that searches Soulseek for each release of a checklist file."
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.14,<3.15"
+# The plugin runs in the Python of Nicotine+, so it imports only the standard library and pynicotine.
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "basedpyright==1.40.2",
+  "coverage==7.17.5",
+  "pre-commit==4.7.0",
+  "pytest==9.2.0",
+  "pytest-cov==7.1.0",
+  "ruff==0.17.6",
+]
+
+# Nicotine+ loads the plugin folder by path, so there is no package to build or install.
+[tool.uv]
+package = false
+
+[tool.ruff]
+src = [".", "tests", "tests/fakes"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+  # Rules that conflict with the formatter
+  "W191",
+  "E111",
+  "E114",
+  "E117",
+  "D206",
+  "D300",
+  "Q000",
+  "Q001",
+  "Q002",
+  "Q003",
+  "Q004",
+  "COM812",
+  "COM819",
+  "ISC002",
+  # One rule of each pydocstyle pair
+  "D203",
+  "D213",
+  # Docstrings only where a name does not convey the behaviour
+  "D100",
+  "D101",
+  "D102",
+  "D103",
+  "D104",
+  "D105",
+  "D106",
+  "D107",
+  # No copyright header in each file; LICENSE states the copyright
+  "CPY001",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "PLR2004", "D"]
+
+[tool.basedpyright]
+typeCheckingMode = "all"
+pythonVersion = "3.14"
+include = ["batch_search", "tests", "scripts"]
+# The plugin and the tests resolve pynicotine to the fakes, which declare the part of its API that
+# the plugin uses.
+extraPaths = ["tests/fakes"]
+executionEnvironments = [
+  # Nicotine+ stores plugin settings of any type in one dict.
+  { root = "batch_search", reportAny = "none", extraPaths = ["tests/fakes"] },
+]
+
+[tool.pytest]
+minversion = "9.0"
+addopts = ["--strict-markers", "--import-mode=importlib"]
+testpaths = ["tests"]
+# The repository root holds the plugin folder; tests/fakes holds the pynicotine fakes.
+pythonpath = [".", "tests/fakes"]
+
+[tool.coverage.run]
+branch = true
+source = ["batch_search"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:", "@overload"]
+
+# The commit-msg hook applies the rules of @commitlint/config-conventional.
+[tool.commitizen]
+name = "cz_customize"
+# The messages that commitlint ignores by default
+allowed_prefixes = [
+  "Merge",
+  "Revert ",
+  "revert ",
+  "Reapply ",
+  "reapply ",
+  "amend!",
+  "fixup!",
+  "squash!",
+  "Automatic merge",
+  "Auto-merged ",
+]
+
+[tool.commitizen.customize]
+schema_pattern = '''
+(?x)
+(?=[^\n]{1,100}(?:\n|\Z))                   # header-max-length
+(?:build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)  # type-enum, type-case
+(?:\([^\n]*\))?
+!?:[ ]
+(?![A-Z])                                   # subject-case
+[^\n]*[^\s.]                                # subject-empty, subject-full-stop, header-trim
+# body-max-line-length and footer-max-line-length, which exempt a line with a URL
+(?:\n(?:[^\n]{0,100}|[^\n]*\bhttps?://\S[^\n]*))*
+\Z
+'''
+
+# The schema of pyproject.toml would sort its tables and arrays.
+[tool.tombi.schema.format.rules]
+array-values-order.enabled = false
+table-keys-order.enabled = false

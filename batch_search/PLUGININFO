@@ -1,0 +1,4 @@
+Version = "0.1.0"
+Authors = ["Matthew Zito"]
+Name = "Batch Search"
+Description = "Adds /batch, which starts one global search per unchecked line of a checklist file (- [ ] artist album year), spaced apart and limited per run. A later /batch continues with the lines not yet searched; /batch stop cancels the queued searches, and /batch reset also forgets which lines were searched. The plugin downloads nothing.\n\nTo review the search tabs by available upload slot, enable Free Slot under Preferences > Searches > Search Result Filters, next to the File Type filter, together with Enable search result filters by default. The plugin does not change these filters."
