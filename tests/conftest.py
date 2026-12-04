@@ -42,7 +42,7 @@ class Core:
 
 @dataclass
 class Config:
-    """Records the searched releases each time Nicotine+ would write its config."""
+    """Records the searched terms each time Nicotine+ would write its config."""
 
     plugin_settings: Settings
     written: list[list[str]] = field(default_factory=list)

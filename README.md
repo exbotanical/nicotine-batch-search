@@ -1,16 +1,13 @@
 # nicotine-batch-search
 
 A [Nicotine+](https://nicotine-plus.org) plugin that adds `/batch`, which starts one
-global Soulseek search per release in a checklist file. Each search opens a search
-tab without switching to it, so the tabs can be reviewed afterwards and the matching
-folders downloaded by hand. The plugin downloads nothing.
+global Soulseek search per line of a list file. Each search opens a search tab without
+switching to it, so the tabs can be reviewed afterwards and the matching folders
+downloaded by hand. The plugin downloads nothing.
 
-The checklist has one release per line, for example
-`- [ ] Zach Phillips Feed a Pigeon, Breed a Rat 2022`. Unchecked items (`- [ ]`) and
-plain non-empty lines are searched; checked items (`- [x]`) are skipped. The trailing
-four-digit year is dropped from each search term by default, because a Soulseek search
-matches only paths that contain every keyword and album folder names often omit the
-year.
+Each non-empty line of the list file, without its surrounding whitespace, is the search
+term exactly as written, for example `Zach Phillips Feed a Pigeon, Breed a Rat`. Blank
+lines are skipped, and a line that repeats an earlier one is searched once.
 
 ## Install
 
@@ -25,9 +22,9 @@ folder must be named `batch_search` and keep that name across upgrades.
   the `93-soulseek` module installs the plugin from the `master` branch of this
   repository. Run it with `ONLY=93-soulseek make bootstrap`.
 
-Then open Preferences > Plugins, enable Batch Search, and choose the checklist file in
-its settings. The settings also set the number of searches per run (default 20), the
-seconds between searches (default 15), and whether to keep the trailing year.
+Then open Preferences > Plugins, enable Batch Search, and choose the list file in its
+settings. The settings also set the number of searches per run (default 20) and the
+seconds between searches (default 15).
 
 To review the tabs by available upload slot, enable Free Slot under Preferences >
 Searches > Search Result Filters, together with "Enable search result filters by
@@ -38,13 +35,13 @@ filters.
 
 Type the command in the message entry of a chat room or a private chat:
 
-| Command        | Effect                                                                           |
-| -------------- | -------------------------------------------------------------------------------- |
-| `/batch`       | Searches the next releases that no earlier run searched, at the configured pace. |
-| `/batch stop`  | Cancels the searches queued in the current run.                                  |
-| `/batch reset` | Cancels the queued searches and forgets which releases were searched.            |
+| Command        | Effect                                                                        |
+| -------------- | ----------------------------------------------------------------------------- |
+| `/batch`       | Searches the next terms that no earlier run searched, at the configured pace. |
+| `/batch stop`  | Cancels the searches queued in the current run.                               |
+| `/batch reset` | Cancels the queued searches and forgets which terms were searched.            |
 
-The plugin records each release it searches in its settings, which Nicotine+ saves in
+The plugin records each term it searches in its settings, which Nicotine+ saves in
 its config file, so a later `/batch` continues where the previous run ended. The Log
 pane shows one line per search.
 
